@@ -1,0 +1,9 @@
+.venv/
+.uv-cache/
+tools/
+slicer/*.gcode
+slicer/default.ini
+__pycache__/
+*.pyc
+renders/tmp/
+

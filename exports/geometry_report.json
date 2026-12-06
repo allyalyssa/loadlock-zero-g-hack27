@@ -1,0 +1,20 @@
+{
+  "rail_saddle": {
+    "volume_mm3": 11246.98,
+    "size_mm": [
+      39.0,
+      24.0,
+      37.0
+    ]
+  },
+  "sensor_cradle": {
+    "volume_mm3": 10472.99,
+    "size_mm": [
+      37.65,
+      32.0,
+      28.5
+    ]
+  },
+  "assembly_interference_mm3": 0.0,
+  "reference_rail_interference_mm3": 0.0
+}
