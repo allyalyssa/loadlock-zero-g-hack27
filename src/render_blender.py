@@ -1,6 +1,7 @@
 """Render the exact STL exports in Blender (rail and sensor are visual aids)."""
 
 from pathlib import Path
+import sys
 import bpy
 from mathutils import Vector
 
@@ -113,7 +114,30 @@ def render(filename):
     bpy.ops.render.render(write_still=True)
 
 
+if "--top-only" in sys.argv:
+    # Useful when memory is limited: render just the additional angle without
+    # rerendering the established gallery. Avoid OIDN's large memory buffer.
+    scene.cycles.use_denoising = False
+    scene.cycles.samples = 64
+    sensor.hide_render = True
+    camera.location = (66, 100, 130)
+    camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
+    camera.data.ortho_scale = 112
+    render("assembly_top.png")
+    sys.exit(0)
+
 render("assembly.png")
+
+# A distinct top-side angle reveals the tray geometry and air vents. Hide the
+# sample sensor in this view so it does not cover the printed load shelf.
+sensor.hide_render = True
+camera.location = (66, 100, 130)
+camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
+camera.data.ortho_scale = 112
+render("assembly_top.png")
+sensor.hide_render = False
+camera.location = (98, -135, 88)
+camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
 
 # Exploded view: move the cradle and sample device together; the rail and
 # saddle stay in the installed position so the dovetail connection is clear.

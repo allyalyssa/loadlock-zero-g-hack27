@@ -6,7 +6,7 @@ This repository contains parametric CadQuery source, STEP and STL exports, geome
 
 ![LoadLock assembled on a reference rail](renders/assembly.png)
 
-Start with the [submission draft](submission/DEVPOST_DRAFT.md), [slicer comparison](slicer/README.md), or [exploded render](renders/exploded.png). The [slicer screenshot](submission/slicer_proof.jpg) and [FreeCAD feature view](submission/freecad_feature_tree.jpg) document the saved files. The rail and sample sensor shown in the renders are reference objects, not print parts.
+Start with the [submission draft](submission/DEVPOST_DRAFT.md), [slicer comparison](slicer/README.md), [top-side render](renders/assembly_top.png), or [exploded render](renders/exploded.png). The [slicer screenshot](submission/slicer_proof.jpg) and [FreeCAD feature view](submission/freecad_feature_tree.jpg) document the saved files. The rail and sample sensor shown in the renders are reference objects, not print parts.
 
 ## Build
 
@@ -19,6 +19,8 @@ py -3.11 -m venv .venv
 ```
 
 The script creates `exports/rail_saddle.{step,stl}`, `exports/sensor_cradle.{step,stl}`, `exports/LoadLock_printed_assembly.step`, and `exports/geometry_report.json`. The rail geometry in the source is a visualization reference and is not exported for printing.
+
+Create the judge-facing archive with `.venv\Scripts\python.exe src\package_submission.py`. It checks the ZIP contents and the Devpost 35 MB upload limit. To render only the distinct top-side view on a memory-limited machine, run Blender with `-b -P src/render_blender.py -- --top-only`.
 
 `exports/LoadLock.FCStd` opens in FreeCAD and displays cumulative construction stages. The parameter source of truth is `src/loadlock.py`; the FreeCAD stages are review geometry, not editable sketches. Rebuild them with `src/build_freecad.py` using FreeCADCmd after generating the STEP stages.
 
