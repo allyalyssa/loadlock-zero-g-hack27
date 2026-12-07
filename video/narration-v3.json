@@ -1,0 +1,9 @@
+[
+  {"id": "o1", "slide": 1, "text": "Warehouses and labs need small sensors on racks that already exist. Meet LoadLock: it holds one in mid-air, with two printed parts and zero fasteners."},
+  {"id": "n2", "slide": 3, "text": "The saddle drops over a twenty-four millimeter rail. The cradle's dovetail locks two axes, a printed stop locks the third, and gravity holds it shut."},
+  {"id": "n3", "slide": 4, "text": "No screws, glue or tape, and the cradle lifts straight out."},
+  {"id": "n4", "slide": 5, "text": "The design is code: one parametric CadQuery script that checks its own geometry. Every build measures the overlap between parts. Zero cubic millimeters."},
+  {"id": "n5", "slide": 6, "text": "I sliced six configurations and kept the best orientation for each part, cutting filament by almost fifteen percent. Both supported slices pass with zero stability warnings."},
+  {"id": "n6", "slide": 7, "text": "The full mount prints in about two hours, from twenty-three grams of PLA."},
+  {"id": "n7", "slide": 8, "text": "LoadLock. Hang it, lock it, done."}
+]

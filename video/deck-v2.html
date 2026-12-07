@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LoadLock</title>
+<style>
+:root {
+  --bg: #050914;
+  --panel: rgba(120, 170, 255, 0.05);
+  --line: rgba(120, 190, 255, 0.16);
+  --text: #eef4ff;
+  --muted: #93a4bf;
+  --dim: #5d6c85;
+  --cyan: #34e0e6;
+  --blue: #4c8dff;
+  --steel: #6f8099;
+  --sans: "Segoe UI Variable Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Cascadia Code", Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #000; overflow: hidden; }
+body { font-family: var(--sans); color: var(--text); display: grid; place-items: center; }
+.stage { width: 1920px; height: 1080px; position: relative; background: radial-gradient(1400px 900px at 70% 40%, #0b1630, var(--bg) 70%); overflow: hidden; transform-origin: center; }
+.capture .stage { transform: none !important; }
+.stars { position: absolute; inset: -240px; pointer-events: none; opacity: .55;
+  background-image:
+    radial-gradient(1.6px 1.6px at 30px 40px, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 170px 120px, #bfe9ff, transparent),
+    radial-gradient(1px 1px at 260px 260px, #fff, transparent),
+    radial-gradient(1.4px 1.4px at 90px 230px, #9fd8ff, transparent),
+    radial-gradient(1px 1px at 220px 30px, #fff, transparent);
+  background-size: 300px 300px;
+  animation: drift 40s linear infinite; }
+.stars.far { opacity: .3; background-size: 180px 180px; animation-duration: 70s; }
+@keyframes drift { to { transform: translate(-150px, 60px); } }
+.nebula { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(900px 600px at 82% 18%, rgba(76, 141, 255, .16), transparent 65%), radial-gradient(800px 600px at 10% 95%, rgba(52, 224, 230, .10), transparent 65%); }
+.slide { position: absolute; inset: 0; padding: 110px 140px; display: none; }
+.slide.active { display: block; }
+
+.rv { opacity: 0; }
+.active .rv { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d, 0ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(30px); filter: blur(12px); } to { opacity: 1; transform: none; filter: blur(0); } }
+.active .grow { animation: grow 1.2s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d, 0ms); transform-origin: left center; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.active .pop { animation: pop .7s cubic-bezier(.2, 1.5, .4, 1) both; animation-delay: var(--d, 0ms); }
+@keyframes pop { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: none; } }
+.float { animation: float 6s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+
+.kicker { font-family: var(--mono); font-size: 24px; letter-spacing: 4px; text-transform: uppercase; color: var(--cyan); margin-bottom: 30px; }
+h1 { font-size: 210px; font-weight: 700; letter-spacing: -6px; line-height: .9; background: linear-gradient(100deg, #fff 30%, #9ff3f5 70%, var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+h2 { font-size: 84px; font-weight: 650; letter-spacing: -2px; line-height: 1.02; }
+.lede { font-size: 36px; line-height: 1.35; color: var(--muted); }
+.cyan { color: var(--cyan); } .blue { color: var(--blue); }
+.glowtext { text-shadow: 0 0 40px rgba(52, 224, 230, .45); }
+.chip { display: inline-flex; align-items: baseline; gap: 12px; padding: 16px 26px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); font-size: 26px; color: var(--muted); margin-right: 16px; }
+.chip b { color: var(--text); font-size: 34px; font-weight: 650; }
+.window { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: #0c1424; box-shadow: 0 30px 90px rgba(0, 0, 0, .55), 0 0 80px rgba(76, 141, 255, .18); }
+.window .bar { height: 34px; display: flex; gap: 9px; align-items: center; padding-left: 16px; background: #111b2e; border-bottom: 1px solid var(--line); }
+.window .bar i { width: 11px; height: 11px; border-radius: 50%; background: #2a3a55; }
+.window img { display: block; width: 100%; }
+.cap { font-size: 24px; color: var(--muted); margin-top: 16px; }
+.halo { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(52, 224, 230, .28), transparent); filter: blur(10px); }
+
+/* 1 title */
+.s1 .title { position: absolute; left: 140px; top: 250px; width: 900px; }
+.s1 .hero img, .s7 .hero img { width: 100%; display: block; }
+.s1 .sub { font-size: 62px; font-weight: 600; margin-top: 34px; letter-spacing: -1px; }
+.s1 .lede { margin-top: 28px; max-width: 840px; }
+.s1 .chips { position: absolute; left: 140px; bottom: 120px; }
+.s1 .hero { position: absolute; right: 50px; top: 230px; width: 800px; }
+.s1 .halo { right: 110px; top: 820px; width: 680px; height: 110px; }
+
+/* 2 animation */
+.s2 .left { position: absolute; left: 140px; top: 150px; width: 640px; }
+.s2 h2 { font-size: 76px; }
+.steps { margin-top: 60px; }
+.step { display: flex; gap: 26px; padding: 26px 0; border-top: 1px solid var(--line); }
+.step span { font-family: var(--mono); font-size: 26px; color: var(--cyan); padding-top: 6px; }
+.step b { display: block; font-size: 36px; font-weight: 600; }
+.step p { font-size: 26px; color: var(--muted); margin-top: 6px; }
+.s2 .seq { position: absolute; right: 60px; top: 120px; width: 1160px; }
+
+/* 3 tool-free */
+.zeros { display: flex; gap: 26px; margin-top: 10px; }
+.zero { flex: 1; padding: 26px 32px; border: 1px solid var(--line); border-radius: 22px; background: var(--panel); }
+.zero b { font-size: 108px; font-weight: 700; line-height: 1; color: var(--cyan); }
+.zero span { display: block; font-size: 30px; color: var(--text); margin-top: 6px; }
+.pair { display: flex; gap: 40px; margin-top: 36px; }
+.pair figure { flex: 1; text-align: center; }
+.pair img { width: 100%; height: 470px; object-fit: contain; }
+.pair figcaption { font-size: 30px; color: var(--muted); margin-top: -10px; }
+.pair figcaption b { color: var(--text); font-weight: 600; }
+
+/* 4 cad */
+.s4 .left { position: absolute; left: 140px; top: 120px; width: 760px; }
+.s4 .lede { font-size: 30px; }
+.big { font-size: 230px; font-weight: 750; letter-spacing: -8px; line-height: .95; }
+.big small { font-size: 90px; letter-spacing: -2px; margin-left: 10px; }
+.facts { margin-top: 40px; display: grid; gap: 18px; }
+.fact { display: flex; align-items: baseline; gap: 22px; padding: 22px 28px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+.fact b { font-size: 40px; font-weight: 650; white-space: nowrap; }
+.fact span { font-size: 26px; color: var(--muted); }
+.s4 .shot { position: absolute; right: 120px; top: 210px; width: 860px; }
+
+/* 5 orientation */
+.groups { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; margin-top: 56px; }
+.group h3 { font-size: 34px; font-weight: 600; margin-bottom: 24px; }
+.group h3 span { color: var(--muted); font-weight: 400; }
+.orow { margin-bottom: 26px; }
+.orow .lbl { display: flex; justify-content: space-between; font-size: 26px; color: var(--muted); margin-bottom: 10px; }
+.orow .lbl b { color: var(--text); font-weight: 600; }
+.track { height: 34px; border-radius: 10px; background: rgba(255, 255, 255, .04); overflow: hidden; }
+.track i { display: block; height: 100%; border-radius: 10px; background: #33415a; }
+.orow.pick .track i { background: linear-gradient(90deg, var(--blue), var(--cyan)); box-shadow: 0 0 30px rgba(52, 224, 230, .5); }
+.orow.pick .lbl { color: var(--cyan); }
+.tuned { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; }
+.tuned .chip { font-size: 24px; }
+
+/* 6 slicer */
+.s6 .left { position: absolute; left: 140px; top: 160px; width: 620px; }
+.s6 .shot { position: absolute; right: 100px; top: 150px; width: 1060px; }
+.stat { margin-bottom: 40px; }
+.stat b { font-size: 140px; font-weight: 750; letter-spacing: -5px; line-height: 1; }
+.stat span { display: block; font-size: 30px; color: var(--muted); margin-top: 8px; }
+.settings { font-family: var(--mono); font-size: 22px; line-height: 1.8; color: var(--muted); border-left: 3px solid var(--cyan); padding-left: 22px; }
+
+/* 7 close */
+.s7 .title { position: absolute; left: 140px; top: 330px; }
+.s7 .sub { font-size: 64px; font-weight: 600; margin-top: 30px; }
+.s7 .by { font-size: 28px; color: var(--muted); margin-top: 60px; }
+.s7 .by b { color: var(--text); font-weight: 600; }
+.s7 .hero { position: absolute; right: 60px; top: 260px; width: 780px; }
+.s7 .halo { right: 110px; top: 830px; width: 660px; height: 110px; }
+
+.nav { position: fixed; bottom: 18px; right: 18px; display: flex; gap: 8px; align-items: center; font: 14px var(--sans); color: #888; }
+.nav button { background: #222; color: #ddd; border: 0; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+.capture .nav { display: none; }
+
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { height: auto; overflow: visible; background: var(--bg); display: block; }
+  .stage { transform: none !important; height: auto; overflow: visible; background: none; }
+  .slide { display: block !important; position: relative; width: 1920px; height: 1080px; break-after: page; overflow: hidden; background: radial-gradient(1400px 900px at 70% 40%, #0b1630, var(--bg) 70%); }
+  .rv { opacity: 1 !important; animation: none !important; }
+  .grow, .pop, .float { animation: none !important; }
+  .stars, .nebula { display: none; }
+  .nav { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<div class="stars far"></div>
+<div class="stars"></div>
+<div class="nebula"></div>
+
+<section class="slide s1">
+  <div class="title">
+    <div class="kicker rv">Zero-G Hacks · Defying Gravity</div>
+    <h1 class="rv" style="--d:150ms">LoadLock</h1>
+    <p class="sub rv" style="--d:400ms">Hang it. <span class="cyan glowtext">Lock it.</span> Done.</p>
+    <p class="lede rv" style="--d:650ms">A sensor held out in mid-air off a 24&nbsp;mm rack rail, by printed geometry alone.</p>
+  </div>
+  <div class="halo float" style="animation-delay:-1.5s"></div>
+  <div class="hero pop" style="--d:300ms"><img class="float" src="anim/still_assembled.webp" alt="LoadLock assembled on a rail"></div>
+  <div class="chips">
+    <span class="chip rv" style="--d:900ms"><b>2</b> printed parts</span>
+    <span class="chip rv" style="--d:1050ms"><b>0</b> screws, tape or glue</span>
+    <span class="chip rv" style="--d:1200ms"><b>0 mm³</b> interference</span>
+  </div>
+</section>
+
+<section class="slide s2">
+  <div class="left">
+    <div class="kicker rv">How it works</div>
+    <h2 class="rv" style="--d:120ms">Gravity does<br>the work</h2>
+    <div class="steps">
+      <div class="step rv" style="--d:500ms"><span>01</span><div><b>Saddle drops over the rail</b><p>Top bridge carries the load</p></div></div>
+      <div class="step rv" style="--d:5400ms"><span>02</span><div><b>Cradle slides down the dovetail</b><p>Seats on a solid printed stop</p></div></div>
+      <div class="step rv" style="--d:7400ms"><span>03</span><div><b>Sensor rides off the ground</b><p>Held in mid-air on a vented shelf</p></div></div>
+    </div>
+  </div>
+  <img class="seq" src="anim/w_0200.webp" data-keys="0:1,2600:80,5400:80,9400:200,12170:330" alt="Assembly animation">
+</section>
+
+<section class="slide s3">
+  <div class="kicker rv">All-3D-printed support</div>
+  <div class="zeros">
+    <div class="zero pop" style="--d:150ms"><b>0</b><span>screws</span></div>
+    <div class="zero pop" style="--d:350ms"><b>0</b><span>glue</span></div>
+    <div class="zero pop" style="--d:550ms"><b>0</b><span>tape</span></div>
+    <div class="zero pop" style="--d:750ms"><b>0</b><span>tools to install</span></div>
+  </div>
+  <div class="pair">
+    <figure class="rv" style="--d:1200ms"><img class="float" src="anim/still_exploded.webp" alt="Exploded view"><figcaption><b>Lifts straight out</b> for service</figcaption></figure>
+    <figure class="rv" style="--d:1800ms"><img class="float" style="animation-delay:-3s" src="anim/still_top.webp" alt="Top view with vents"><figcaption><b>Floor vents</b> let air reach the sensor</figcaption></figure>
+  </div>
+</section>
+
+<section class="slide s4">
+  <div class="left">
+    <div class="kicker rv">CAD · modeled from scratch in CadQuery</div>
+    <div class="big rv cyan glowtext" style="--d:150ms">0<small>mm³</small></div>
+    <p class="lede rv" style="--d:300ms">interference between the two parts, and against the rail</p>
+    <div class="facts">
+      <div class="fact rv" style="--d:700ms"><b>2 / 2</b><span>clean single solids, exported as STEP and STL</span></div>
+      <div class="fact rv" style="--d:950ms"><b>1.0 · 1.5 · 0.8 mm</b><span>rail clearance: side, rear, top</span></div>
+      <div class="fact rv" style="--d:1200ms"><b>0.35 mm</b><span>dovetail clearance per face</span></div>
+    </div>
+  </div>
+  <div class="shot rv" style="--d:500ms"><div class="window"><div class="bar"><i></i><i></i><i></i></div><img src="../submission/freecad_feature_tree.jpg" alt="FreeCAD feature tree"></div><p class="cap">FreeCAD feature tree: 9 cumulative construction stages</p></div>
+</section>
+
+<section class="slide s5">
+  <div class="kicker rv">Slicer · PrusaSlicer 2.9.7</div>
+  <h2 class="rv" style="--d:120ms">Oriented for speed, <span class="cyan">tuned for strength</span></h2>
+  <div class="groups">
+    <div class="group">
+      <h3 class="rv" style="--d:300ms">Rail saddle <span>· 3 orientations</span></h3>
+      <div class="orow pick rv" style="--d:450ms"><div class="lbl"><b>Broad side down ✓</b><span>56 m 56 s · 11.83 g</span></div><div class="track"><i class="grow" style="width:71.2%;--d:600ms"></i></div></div>
+      <div class="orow rv" style="--d:600ms"><div class="lbl"><b>Upright</b><span>1 h 8 m · 13.38 g</span></div><div class="track"><i class="grow" style="width:85.7%;--d:750ms"></i></div></div>
+      <div class="orow rv" style="--d:750ms"><div class="lbl"><b>Narrow side down</b><span>1 h 11 m · 13.86 g</span></div><div class="track"><i class="grow" style="width:88.9%;--d:900ms"></i></div></div>
+    </div>
+    <div class="group">
+      <h3 class="rv" style="--d:900ms">Sensor cradle <span>· 3 orientations</span></h3>
+      <div class="orow pick rv" style="--d:1050ms"><div class="lbl"><b>Floor down ✓</b><span>1 h 11 m · 11.48 g</span></div><div class="track"><i class="grow" style="width:88.6%;--d:1200ms"></i></div></div>
+      <div class="orow rv" style="--d:1200ms"><div class="lbl"><b>Back down</b><span>1 h 14 m · 12.72 g</span></div><div class="track"><i class="grow" style="width:92.6%;--d:1350ms"></i></div></div>
+      <div class="orow rv" style="--d:1350ms"><div class="lbl"><b>Side down</b><span>1 h 16 m · 13.47 g</span></div><div class="track"><i class="grow" style="width:94.8%;--d:1500ms"></i></div></div>
+    </div>
+  </div>
+  <div class="tuned">
+    <span class="chip rv" style="--d:6600ms"><b>4</b> walls</span>
+    <span class="chip rv" style="--d:6800ms"><b>25%</b> gyroid infill</span>
+    <span class="chip rv" style="--d:7000ms"><b>Auto</b> supports</span>
+    <span class="chip rv" style="--d:7200ms"><b>3 mm</b> brim</span>
+    <span class="chip rv" style="--d:7400ms"><b class="cyan">0</b> stability warnings</span>
+  </div>
+</section>
+
+<section class="slide s6">
+  <div class="left">
+    <div class="kicker rv">Print-ready</div>
+    <div class="stat rv" style="--d:150ms"><b class="cyan glowtext">~2 h</b><span>for both parts</span></div>
+    <div class="stat rv" style="--d:400ms"><b>23 g</b><span>of PLA</span></div>
+    <div class="settings rv" style="--d:700ms">0.20 mm layers · 0.4 mm nozzle<br>4 walls · 25% gyroid<br>auto supports · 3 mm brim</div>
+  </div>
+  <div class="shot rv" style="--d:300ms"><div class="window"><div class="bar"><i></i><i></i><i></i></div><img src="../submission/slicer_proof.jpg" alt="PrusaSlicer project"></div><p class="cap">Saved PrusaSlicer project: both parts, oriented and sliced (2 h 9 m, 23.30 g estimate)</p></div>
+</section>
+
+<section class="slide s7">
+  <div class="title">
+    <h1 class="rv">LoadLock</h1>
+    <p class="sub rv" style="--d:250ms">Hang it. <span class="cyan glowtext">Lock it.</span> Done.</p>
+    <p class="by rv" style="--d:500ms"><b>Alyssa Lee</b> · Zero-G Hacks 2026 · Defying Gravity</p>
+  </div>
+  <div class="halo float" style="animation-delay:-1.5s"></div>
+  <div class="hero pop" style="--d:200ms"><img class="float" src="anim/still_assembled.webp" alt="LoadLock"></div>
+</section>
+
+</div>
+<div class="nav"><button id="prev" aria-label="Previous slide">‹</button><span id="count">1 / 7</span><button id="next" aria-label="Next slide">›</button></div>
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+const stage = document.getElementById('stage');
+const seqEl = document.querySelector('.seq');
+const keys = seqEl.dataset.keys.split(',').map(p => p.split(':').map(Number));
+let current = 0, playing = 0;
+function frameAt(ms) {
+  for (let i = 1; i < keys.length; i++) {
+    const [t0, f0] = keys[i - 1], [t1, f1] = keys[i];
+    if (ms <= t1) return Math.round(f0 + (f1 - f0) * Math.max(0, ms - t0) / (t1 - t0));
+  }
+  return keys[keys.length - 1][1];
+}
+function setFrame(ms) {
+  seqEl.src = `anim/w_${String(frameAt(ms)).padStart(4, '0')}.webp`;
+  return seqEl.decode().catch(() => {});
+}
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  stage.style.transform = `scale(${s})`;
+}
+function show(n) {
+  current = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((el, i) => el.classList.toggle('active', i === current));
+  document.getElementById('count').textContent = `${current + 1} / ${slides.length}`;
+  history.replaceState(null, '', `#${current + 1}`);
+  const run = ++playing;
+  if (slides[current].contains(seqEl) && !document.documentElement.classList.contains('capture')) {
+    const start = performance.now();
+    const tick = () => { if (run !== playing) return; setFrame(performance.now() - start); requestAnimationFrame(tick); };
+    tick();
+  }
+}
+function seek(ms) {
+  for (const a of document.getAnimations()) { a.pause(); a.currentTime = ms; }
+  if (slides[current].contains(seqEl)) return setFrame(ms);
+}
+window.show = show;
+window.seek = seek;
+if (location.search.includes('capture')) document.documentElement.classList.add('capture');
+else { fit(); addEventListener('resize', fit); }
+document.getElementById('prev').onclick = () => show(current - 1);
+document.getElementById('next').onclick = () => show(current + 1);
+addEventListener('keydown', (e) => {
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) show(current + 1);
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) show(current - 1);
+});
+show((parseInt(location.hash.slice(1)) || 1) - 1);
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+[
+  {"id": "o1", "slide": 1, "text": "In warehouses and labs, small sensors like temperature monitors need a home on racks that are already there. Meet LoadLock: it holds one out in mid-air, using two printed parts."},
+  {"id": "n2", "slide": 3, "text": "The saddle drops over a twenty-four millimeter rail, and its top bridge carries the load. The cradle slides down a dovetail onto a solid stop, so gravity holds it in place."},
+  {"id": "n3", "slide": 4, "text": "No screws, glue or tape, and the cradle lifts straight out."},
+  {"id": "n4", "slide": 5, "text": "Modeled from scratch in CadQuery: clean solids, zero interference, and set clearances on every sliding face."},
+  {"id": "n5", "slide": 6, "text": "I compared three orientations per part. Broad side down and floor down were fastest and lightest. With supports, four walls and gyroid infill, both slice with no stability warnings."},
+  {"id": "n6", "slide": 7, "text": "The whole mount prints in about two hours, from just twenty-three grams of PLA."},
+  {"id": "n7", "slide": 8, "text": "LoadLock. Hang it, lock it, done."}
+]

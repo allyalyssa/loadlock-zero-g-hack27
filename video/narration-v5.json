@@ -1,0 +1,10 @@
+[
+  {"id": "o1", "slide": 1, "text": "Factories and warehouses keep adding sensors, but each new rack or device often needs its own bracket, which means drilling, zip ties or custom parts. LoadLock holds a sensor in mid-air with two printed parts and nothing else."},
+  {"id": "n2", "slide": 3, "text": "The saddle drops over the rail, and the cradle slides down its dovetail. Two axes locked, a stop for the third, and gravity keeps it shut. No screws, no glue, no tape."},
+  {"id": "lp", "slide": 4, "text": "Follow the load: weight drives the cradle onto its stop, so heavier means firmer."},
+  {"id": "n4", "slide": 6, "text": "The whole design is code. Change the rail size or a clearance, and one CadQuery script rebuilds and re-checks both parts. Current overlap: zero cubic millimeters."},
+  {"id": "n5", "slide": 7, "text": "Six slicer runs picked the best orientation per part: almost fifteen percent less filament, and zero stability warnings."},
+  {"id": "n6", "slide": 8, "text": "Both parts print in about two hours, from twenty-three grams of PLA."},
+  {"id": "vc", "slide": 10, "text": "And this is bigger than one clip. Give the pipeline a new rack and sensor, and it can generate, check and slice a fitted mount, so manufacturers print mounts on demand instead of stocking brackets and drilling racks."},
+  {"id": "n7", "slide": 11, "text": "That's LoadLock. Hang it, lock it, done."}
+]

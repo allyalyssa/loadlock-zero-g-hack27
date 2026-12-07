@@ -1,0 +1,11 @@
+[
+  {"id": "o1", "slide": 1, "text": "Warehouses and labs need sensors on racks that already exist. Meet LoadLock: it holds one in mid-air, with two printed parts and zero fasteners."},
+  {"id": "n2", "slide": 3, "text": "The saddle drops over a twenty-four millimeter rail. The cradle slides down its dovetail: two axes locked, a stop for the third, and gravity keeps it shut."},
+  {"id": "lp", "slide": 4, "text": "Follow the load: the sensor's weight pushes the cradle onto its stop, and the top bridge hands it to the rail. Heavier means firmer."},
+  {"id": "n3", "slide": 5, "text": "No screws, no glue, no tape. The cradle just lifts out."},
+  {"id": "n4", "slide": 6, "text": "The whole design is code: one parametric CadQuery script that checks its own geometry. Measured overlap between parts: zero cubic millimeters."},
+  {"id": "n5", "slide": 7, "text": "I sliced six setups and kept the best orientation per part, cutting filament almost fifteen percent, with zero stability warnings."},
+  {"id": "n6", "slide": 8, "text": "The full mount prints in about two hours, from just twenty-three grams of PLA."},
+  {"id": "dl", "slide": 9, "text": "Everything ships: STEP and STL files, the sliced PrusaSlicer project, renders, and the FreeCAD feature tree."},
+  {"id": "n7", "slide": 10, "text": "That's LoadLock. Hang it, lock it, done."}
+]

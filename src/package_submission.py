@@ -35,6 +35,7 @@ FILES = [
     "submission/slicer_proof.jpg",
     "submission/freecad_feature_tree.jpg",
     "submission/PACKAGE_README.md",
+    "video/LoadLock-slides.pdf",
 ]
 
 
