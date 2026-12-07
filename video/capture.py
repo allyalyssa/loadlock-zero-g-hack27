@@ -8,15 +8,15 @@ from playwright.async_api import async_playwright
 HERE = Path(__file__).parent
 FRAMES = HERE / "frames"
 FPS = 30
-LEAD, TAIL = 0.2, 0.25
+LEAD, TAIL = 0.15, 0.25
 SPEED = 1.15
 
 
 async def main():
     items = json.loads((HERE / "timing.json").read_text(encoding="utf-8"))
     for item in items:
-        item["lead"], item["tail"] = LEAD, TAIL
-        item["length"] = round(LEAD + item["seconds"] + TAIL, 3)
+        item["lead"], item["tail"] = LEAD, item.get("tail", TAIL)
+        item["length"] = round(LEAD + item["seconds"] + item["tail"], 3)
     if FRAMES.exists():
         shutil.rmtree(FRAMES)
     FRAMES.mkdir()

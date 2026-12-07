@@ -1,10 +1,10 @@
 [
- {"id": "o1", "slide": 1, "text": "Factories and warehouses keep adding sensors, but each new rack often needs its own bracket: drilling, zip ties or custom parts. LoadLock holds a sensor in mid-air with two printed parts and nothing else.", "speed": 1.28},
- {"id": "n2", "slide": 3, "text": "The saddle drops over the rail, and the cradle slides down its dovetail. Two axes locked, a stop for the third, and gravity keeps it shut. No screws, no glue, no tape.", "speed": 1.26},
- {"id": "lp", "slide": 4, "text": "Follow the load: weight drives the cradle onto its stop, so heavier means firmer.", "speed": 1.15},
+ {"id": "o1", "slide": 1, "text": "Factories and warehouses keep adding sensors, but each new rack often needs its own bracket: drilling, zip ties or custom parts. LoadLock holds a sensor in mid-air with two printed parts and nothing else.", "speed": 1.27},
+ {"id": "n2", "slide": 3, "text": "The saddle drops over the rail, and the cradle slides down its dovetail. Two axes locked, a stop for the third, and gravity keeps it shut. No screws, no glue, no tape.", "speed": 1.19},
+ {"id": "lp", "slide": 4, "text": "Follow the load: weight drives the cradle onto its stop, so heavier means firmer.", "speed": 1.2},
  {"id": "n4", "slide": 6, "text": "The whole design is code. Change the rail size, and one CadQuery script rebuilds and re-checks both parts. Overlap: zero cubic millimeters.", "speed": 1.25},
- {"id": "n5", "slide": 7, "text": "Six slicer runs picked the best orientation per part: almost fifteen percent less filament, and zero stability warnings.", "speed": 1.15},
- {"id": "n6", "slide": 8, "text": "Both parts print in about two hours, from twenty-three grams of PLA.", "speed": 1.15},
- {"id": "vc", "slide": 10, "text": "And it's bigger than one clip. Give the pipeline a new rack and sensor, and it can generate, check and slice a fitted mount. So manufacturers print mounts on demand, instead of stocking brackets.", "speed": 1.15},
- {"id": "n7", "slide": 11, "text": "LoadLock. Hang it, lock it, done.", "speed": 1.3}
+ {"id": "n5", "slide": 7, "text": "Six slicer runs picked the best orientation per part: almost fifteen percent less filament, and zero stability warnings.", "speed": 1.1},
+ {"id": "n6", "slide": 8, "text": "Both parts print in about two hours, from twenty-three grams of PLA.", "speed": 1.12},
+ {"id": "vc", "slide": 10, "text": "And it's bigger than one clip. Give the pipeline a new rack and sensor, and it can generate, check and slice a fitted mount. So manufacturers print mounts on demand, instead of stocking brackets.", "speed": 1.13},
+ {"id": "n7", "slide": 11, "text": "LoadLock. Hang it, lock it, done.", "speed": 1.38, "tail": 0.45}
 ]
